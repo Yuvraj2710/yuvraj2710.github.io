@@ -21,7 +21,7 @@ const person = {
   '@type': 'Person',
   name: site.name,
   url: site.url,
-  sameAs: site.links.map((l) => l.href),
+  sameAs: [...site.links, ...site.contactLinks].map((l) => l.href),
   affiliation: { '@type': 'CollegeOrUniversity', name: 'TU Dresden' },
   knowsAbout: ['Discontinuous Galerkin methods', 'Spectral element methods', 'Computational fluid dynamics', 'Chromatography modeling'],
 };

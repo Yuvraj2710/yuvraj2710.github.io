@@ -11,14 +11,16 @@ const mailLink = `<a class="pill pill-primary" href="${entities(`mailto:${site.e
 
 interface Props {
   email?: boolean; // show the Email pill (off where the address is already shown)
+  contact?: boolean; // add the Contact-only links
 }
-const { email = true } = Astro.props;
+const { email = true, contact = false } = Astro.props;
+const links = contact ? [...site.links, ...site.contactLinks] : site.links;
 ---
 
 <ul class="links">
   {email && <li set:html={mailLink} />}
   {
-    site.links.map((l) => (
+    links.map((l) => (
       <li>
         <a class="pill" href={l.href} rel="me noopener">
           <Icon name={l.icon} />

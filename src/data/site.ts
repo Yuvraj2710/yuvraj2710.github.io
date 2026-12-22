@@ -14,6 +14,8 @@ export const site = {
     { label: 'ORCID', href: 'https://orcid.org/0009-0009-8395-8508', icon: 'orcid' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yuvrajrathore27/', icon: 'linkedin' },
   ],
+  // Shown only in the Contact section, after the links above.
+  contactLinks: [{ label: 'Instagram', href: 'https://www.instagram.com/yuvj_27', icon: 'instagram' }],
 
   hero: {
     overline: 'MSc Computational Modeling and Simulation, TU Dresden',
@@ -30,6 +32,7 @@ export const site = {
       'I am completing an MSc in Computational Modeling and Simulation at TU Dresden. I work on high-order numerical methods, mainly discontinuous Galerkin spectral element methods (DGSEM).',
       'Before that I did a BE in Mechanical Engineering at Thapar Institute of Engineering and Technology (2019 to 2023). There I ran finite element simulations of nanocomposite coatings in Abaqus. As an undergraduate research intern at IIT Bombay I modelled heat extraction from hydrogen-based syngas for solid oxide fuel cells.',
       'I am looking for a PhD position in computational engineering or scientific computing.',
+      'Outside work I box, mostly to deal with stress, and play tennis. I also paint, and I share my paintings on [Patreon](https://www.patreon.com/c/yuvj_27).',
     ],
     interests: [
       'High-order methods (DG and spectral element methods)',
