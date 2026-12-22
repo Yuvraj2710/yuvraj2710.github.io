@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+import { inline } from '../lib/inline';
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="section-title" id="projects-title">Projects</h2>
+    </div>
+    <ul class="projects">
+      {
+        site.projects.map((p) => (
+          <li data-reveal>
+            <article class="card">
+              <p class="card-meta">{[p.period, p.context].filter(Boolean).join('  ·  ')}</p>
+              <h3 class="card-title">{p.title}</h3>
+              <p class="card-text" set:html={inline(p.text)} />
+              <ul class="tags" aria-label="Tools and methods">
+                {p.tags.map((t) => (
+                  <li class="tag">{t}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

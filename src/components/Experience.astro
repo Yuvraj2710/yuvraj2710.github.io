@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+import { inline } from '../lib/inline';
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="section-title" id="experience-title">Experience</h2>
+    </div>
+    <ol class="timeline">
+      {
+        site.experience.map((item) => (
+          <li class="tl-item" data-reveal>
+            <p class="tl-period">{item.period}</p>
+            <div>
+              <h3 class="tl-role">{item.role}</h3>
+              <p class="tl-org">{item.org}</p>
+              <p class="tl-text" set:html={inline(item.text)} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

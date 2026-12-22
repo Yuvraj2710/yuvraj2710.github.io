@@ -1,0 +1,126 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { simulate } from '../lib/advection';
+const { demo } = site;
+
+// Default setting, computed at build time so the readout is right without JavaScript.
+const initial = simulate({ degree: 4, unknowns: 64, fv: 'weno3', pulse: 'smooth' });
+const pct = (e: number): string => {
+  const v = e * 100;
+  return v >= 10 ? `${v.toFixed(0)}%` : v >= 1 ? `${v.toFixed(1)}%` : v >= 0.01 ? `${v.toFixed(2)}%` : '< 0.01%';
+};
+---
+
+<div class="demo" data-demo data-reveal>
+  <h3 class="demo-title">{demo.title}</h3>
+  <p class="demo-intro">{demo.intro}</p>
+
+  <div class="demo-controls">
+    <div>
+      <label class="control-label" for="demo-degree">
+        Polynomial degree <output for="demo-degree" data-out="degree">4</output>
+      </label>
+      <input class="range" id="demo-degree" type="range" min="1" max="8" step="1" value="4" data-in="degree" />
+    </div>
+    <fieldset class="seg">
+      <legend class="control-label">Unknowns</legend>
+      <div class="seg-options">
+        {
+          [32, 64, 128].map((n) => (
+            <>
+              <input type="radio" name="unknowns" id={`u-${n}`} value={n} checked={n === 64} />
+              <label for={`u-${n}`}>{n}</label>
+            </>
+          ))
+        }
+      </div>
+    </fieldset>
+    <fieldset class="seg">
+      <legend class="control-label">Finite volumes</legend>
+      <div class="seg-options">
+        <input type="radio" name="fv" id="fv-weno3" value="weno3" checked />
+        <label for="fv-weno3">WENO3</label>
+        <input type="radio" name="fv" id="fv-upwind" value="upwind" />
+        <label for="fv-upwind">Upwind</label>
+      </div>
+    </fieldset>
+    <fieldset class="seg">
+      <legend class="control-label">Pulse</legend>
+      <div class="seg-options">
+        <input type="radio" name="pulse" id="p-smooth" value="smooth" checked />
+        <label for="p-smooth">Smooth</label>
+        <input type="radio" name="pulse" id="p-steep" value="steep" />
+        <label for="p-steep">Steep</label>
+      </div>
+    </fieldset>
+    <div class="demo-buttons">
+      <button class="button" type="button" data-play data-state="paused">
+        <Icon name="play" size={14} class="icon-play" />
+        <Icon name="pause" size={14} class="icon-pause" />
+        <span data-label>Play</span>
+      </button>
+      <button class="button" type="button" data-restart>Restart</button>
+    </div>
+  </div>
+
+  <div class="demo-plots">
+    <figure>
+      <figcaption class="plot-caption">
+        <span>Concentration along the column</span>
+        <span class="mono">t = <span data-time>0.00</span></span>
+      </figcaption>
+      <div class="plot">
+        <canvas
+          data-plot="profile"
+          tabindex="0"
+          role="img"
+          aria-label="Concentration along the column at the current time: exact solution, DG and finite volumes. Use the left and right arrow keys to read values."
+        ></canvas>
+        <div class="tip" data-tip="profile" hidden></div>
+      </div>
+    </figure>
+    <figure>
+      <figcaption class="plot-caption">
+        <span>Outlet signal over time</span>
+        <span class="mono">x = 1</span>
+      </figcaption>
+      <div class="plot">
+        <canvas
+          data-plot="outlet"
+          tabindex="0"
+          role="img"
+          aria-label="Concentration at the column outlet over time: exact solution, DG and finite volumes. Use the left and right arrow keys to read values."
+        ></canvas>
+        <div class="tip" data-tip="outlet" hidden></div>
+      </div>
+    </figure>
+  </div>
+
+  <ul class="legend" aria-label="Legend">
+    <li><span class="key key-exact"></span>Exact solution</li>
+    <li><span class="key key-dg"></span>DG</li>
+    <li><span class="key key-fv"></span><span data-fv-name>Finite volumes (WENO3)</span></li>
+  </ul>
+
+  <div class="readout">
+    <div class="readout-item">
+      <p class="readout-name"><span class="key key-dg"></span>DG</p>
+      <p class="readout-value"><span data-dg-error>{pct(initial.dgError)}</span><small>outlet error</small></p>
+      <p class="readout-size" data-dg-size>
+        {initial.elements} elements × {initial.degree + 1} nodes = {initial.dgUnknowns} unknowns
+      </p>
+    </div>
+    <div class="readout-item">
+      <p class="readout-name"><span class="key key-fv"></span><span data-fv-name>Finite volumes (WENO3)</span></p>
+      <p class="readout-value"><span data-fv-error>{pct(initial.fvError)}</span><small>outlet error</small></p>
+      <p class="readout-size" data-fv-size>{initial.fvUnknowns} cells</p>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+  <p class="demo-note">{demo.note}</p>
+</div>
+
+<script>
+  import '../scripts/demo.ts';
+</script>

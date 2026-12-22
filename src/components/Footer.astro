@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {year} {site.name}</p>
+    <p><a href={site.repo}>Source code</a></p>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+---
+import Links from './Links.astro';
+import { site } from '../data/site';
+import { entities } from '../lib/inline';
+
+const email = `<a class="contact-email" href="${entities(`mailto:${site.email}`)}">${entities(site.email)}</a>`;
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container" data-reveal>
+    <h2 class="contact-title" id="contact-title">Contact</h2>
+    <p class="contact-text">Based in {site.location}.</p>
+    <Fragment set:html={email} />
+    <Links email={false} />
+  </div>
+</section>

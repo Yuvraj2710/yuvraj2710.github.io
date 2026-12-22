@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { site, sections } from '../data/site';
+---
+
+<header class="nav" data-nav>
+  <div class="nav-inner container">
+    <a class="brand" href="/#top">{site.name}</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`/#${s.id}`}>{s.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+      <Icon name="sun" size={18} class="icon-sun" />
+      <Icon name="moon" size={18} class="icon-moon" />
+    </button>
+  </div>
+</header>

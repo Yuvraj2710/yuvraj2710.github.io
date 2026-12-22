@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import Links from './Links.astro';
+import { site } from '../data/site';
+const { hero } = site;
+---
+
+<section class="hero" id="top" data-hero aria-labelledby="hero-name">
+  <div class="hero-stage" data-stage>
+    <picture class="hero-still" aria-hidden="true">
+      <source media="(max-width: 1099px)" srcset="/flow-still-narrow.png" width="128" height="122" />
+      <img src="/flow-still-wide.png" alt="" width="290" height="166" decoding="async" fetchpriority="high" />
+    </picture>
+    <canvas class="hero-canvas" data-canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="hero-caption">
+    <p>
+      <span class="live-dot" aria-hidden="true"></span>{hero.caption}{' '}<span data-hint data-touch={hero.hintTouch}
+        >{hero.hintPointer}</span
+      >
+    </p>
+    <button class="sim-toggle" type="button" data-sim-toggle data-state="running" aria-label="Pause the simulation">
+      <Icon name="pause" size={13} class="icon-pause" />
+      <Icon name="play" size={13} class="icon-play" />
+      <span data-label>Pause</span>
+    </button>
+  </div>
+
+  <div class="hero-content container">
+    <div class="hero-text">
+      <p class="overline">{hero.overline}</p>
+      <h1 class="hero-name" id="hero-name">{site.name}</h1>
+      <p class="hero-tagline">{hero.tagline}</p>
+      <p class="hero-lead">{hero.lead}</p>
+      <Links />
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero.ts';
+</script>

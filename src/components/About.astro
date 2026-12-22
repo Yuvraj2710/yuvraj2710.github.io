@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+import { inline } from '../lib/inline';
+const { about } = site;
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="section-title" id="about-title">About</h2>
+    </div>
+    <div class="two-col">
+      <div class="prose" data-reveal>
+        {about.paragraphs.map((p) => <p set:html={inline(p)} />)}
+      </div>
+      <div data-reveal>
+        <p class="overline side-title">Interests</p>
+        <ul class="interest-list">
+          {about.interests.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import Demo from './Demo.astro';
+import { site } from '../data/site';
+import { inline } from '../lib/inline';
+const { thesis } = site;
+---
+
+<section class="section" id="thesis" aria-labelledby="thesis-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="section-title" id="thesis-title">Master's thesis</h2>
+    </div>
+    <div class="two-col">
+      <div data-reveal>
+        <h3 class="thesis-title">{thesis.title}</h3>
+        <dl class="facts">
+          {
+            thesis.facts.map((f) => (
+              <>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <p class="thesis-summary" set:html={inline(thesis.summary)} />
+      </div>
+      <div class="results" data-reveal>
+        {
+          thesis.results.map((r) => (
+            <div class="stat">
+              <p class="stat-value">{r.value}</p>
+              <p class="stat-label">{r.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <Demo />
+  </div>
+</section>

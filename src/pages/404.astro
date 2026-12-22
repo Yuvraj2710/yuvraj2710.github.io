@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found · ${site.name}`} path="/404.html" noindex>
+  <main id="main" class="notfound">
+    <div>
+      <p class="overline" style="justify-content: center">404</p>
+      <h1>Page not found</h1>
+      <p>There is nothing at this address. <a href="/">Back to the home page</a>.</p>
+    </div>
+  </main>
+</Base>
