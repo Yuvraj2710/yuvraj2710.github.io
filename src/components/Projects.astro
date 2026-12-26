@@ -16,6 +16,15 @@ import { inline } from '../lib/inline';
               <p class="card-meta">{[p.period, p.context].filter(Boolean).join('  ·  ')}</p>
               <h3 class="card-title">{p.title}</h3>
               <p class="card-text" set:html={inline(p.text)} />
+              {'links' in p && (
+                <p class="card-links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </p>
+              )}
               <ul class="tags" aria-label="Tools and methods">
                 {p.tags.map((t) => (
                   <li class="tag">{t}</li>
