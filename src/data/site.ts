@@ -100,18 +100,18 @@ export const site = {
 
   projects: [
     {
-      title: 'IncompressibleCFD.jl',
+      title: 'SwirlCFD-Core',
       context: 'Personal project',
       period: 'Since Nov 2026',
-      text: 'A Julia framework for 2D incompressible Navier–Stokes flow with second- and fourth-order finite differences and discontinuous Galerkin spectral elements. It handles transported scalars, Boussinesq buoyancy, non-Newtonian fluids, variable density and RANS turbulence models. Verified against manufactured and exact solutions, and validated on the lid-driven cavity, the backward-facing step and natural convection.',
+      text: 'A Julia framework for incompressible Navier–Stokes flow in 2D and 3D with finite differences and discontinuous Galerkin spectral elements. It handles turbulence models, large-eddy simulation, two-fluid flow, scalars and buoyancy, on CPUs and GPUs. Verified by manufactured solutions and validated on published benchmarks.',
       tags: ['Julia', 'DGSEM', 'Finite differences', 'Turbulence'],
       links: [
-        { label: 'Code on GitHub', href: 'https://github.com/Yuvraj2710/IncompressibleCFD' },
-        { label: 'Model equations app', href: 'https://yuvraj2710.github.io/IncompressibleCFD-app/' },
+        { label: 'Code on GitHub', href: 'https://github.com/SwirlCFD/SwirlCFD-Core' },
+        { label: 'Model equations app', href: 'https://swirlcfd.github.io/SwirlCFD-equations/' },
       ],
     },
     {
-      title: 'Thermodynamic Reactions for Chromatography',
+      title: 'Thermodynamic reactions for Chromatography',
       context: 'Personal project',
       period: 'Since Dec 2026',
       text: 'Thermodynamically consistent reaction source terms for chromatography and reactor models, with a compiled C++ reaction model that runs them inside a column simulation. The equilibrium constant is the parameter and the reverse rate is derived from it, reaction cycles are checked for consistency, and rate laws are written in activities so that an apparent pKa shifts with the salt gradient.',
