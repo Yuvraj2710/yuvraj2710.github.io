@@ -75,7 +75,7 @@ export const site = {
     {
       role: 'Student assistant',
       org: 'Forschungszentrum Jülich',
-      period: 'Dec 2025 to Jun 2026',
+      period: 'Feb 2025 to May 2026',
       text: 'Contributed more than 35 merged pull requests to CADET, covering radial-flow and frustum geometries, binding, reaction and crystallization models, and LaTeX export. Implemented second-order finite volume schemes for radial-flow models and convergence tests for the multichannel transport (MCT) and 2D general rate model (2D-GRM) finite volume variants.',
     },
     {
@@ -111,7 +111,7 @@ export const site = {
       ],
     },
     {
-      title: 'Thermodynamic reactions for chromatography',
+      title: 'Thermodynamic Reactions for Chromatography',
       context: 'Personal project',
       period: 'Since Dec 2026',
       text: 'Thermodynamically consistent reaction source terms for chromatography and reactor models, with a compiled C++ reaction model that runs them inside a column simulation. The equilibrium constant is the parameter and the reverse rate is derived from it, reaction cycles are checked for consistency, and rate laws are written in activities so that an apparent pKa shifts with the salt gradient.',
@@ -122,28 +122,28 @@ export const site = {
       ],
     },
     {
-      title: 'Machine learning in fluid dynamics',
+      title: 'Machine Learning in Fluid Dynamics',
       context: 'Course projects, TU Dresden',
       period: 'Nov 2025 to Feb 2026',
       text: 'Trained PyTorch models for bubble regimes, mass transfer and boundary-layer velocity profiles. Applied POD, DMD and a cluster-based reduced-order model to cylinder flow, and looked at open-loop and deep reinforcement learning flow control.',
       tags: ['PyTorch', 'POD and DMD', 'Reduced-order models'],
     },
     {
-      title: 'Particle-wall collisions of wood chips',
+      title: 'Particle–Wall Collision of Wood Chips',
       context: '',
       period: 'Oct 2024 to Mar 2025',
       text: 'Measured wall collisions of mustard seeds, used as stand-ins for wood chips, with high-speed imaging and TrackMate: mean restitution coefficient 0.43 at 30° and 0.58 at 45°. Implemented a CFD-DEM model to classify particle shapes, 83 to 94% accurate for ellipsoids and needles on synthetic Blender particles.',
       tags: ['CFD-DEM', 'High-speed imaging'],
     },
     {
-      title: 'Bio-fouling prevention on submerged marine structures',
+      title: 'Bio-Fouling Prevention on Submerged Marine Structures',
       context: '',
       period: 'Aug to Dec 2022',
       text: 'Studied sharklet surface patterns that reduce algae and microorganism buildup on ship keels and submarines. Simulated flow over patterns of different depth and width in OpenFOAM and Ansys Fluent, and found that the secondary flow also reduces drag.',
       tags: ['OpenFOAM', 'Ansys Fluent'],
     },
     {
-      title: 'Nanocomposite coating for heat exchanger plates',
+      title: 'Nanocomposite Coating for Heat Exchanger Plates',
       context: 'Thapar Institute',
       period: 'Aug to Dec 2021',
       text: 'Calculated effective thermal properties of nanocomposites for different mass fractions, aspect ratios and platelet orientations. Ran transient heat transfer simulations with a mesh convergence study in Abaqus CAE on coated steel plates, and a coupled temperature-displacement analysis with a cohesive zone model on a 2D axisymmetric coated tube.',
