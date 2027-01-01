@@ -81,7 +81,7 @@ export const site = {
     {
       role: 'Student assistant, Chair of Thermodynamics',
       org: 'TU Dresden',
-      period: 'May 2024 to Oct 2025',
+      period: 'May 2024 to Oct 2024',
       text: 'Researched measured substance data for relevant mixtures in the literature and compared state variables against it.',
     },
     {
@@ -104,7 +104,7 @@ export const site = {
       context: 'Personal project',
       period: 'Since Nov 2026',
       text: 'A Julia framework for incompressible Navier–Stokes flow in 2D and 3D with finite differences and discontinuous Galerkin spectral elements. It handles turbulence models, large-eddy simulation, two-fluid flow, scalars and buoyancy, on CPUs and GPUs. Verified by manufactured solutions and validated on published benchmarks.',
-      tags: ['Julia', 'DGSEM', 'Finite differences', 'Turbulence'],
+      tags: ['Julia', 'DGSEM', 'Finite differences', 'Turbulence', 'LES', 'GPU'],
       links: [
         { label: 'Code on GitHub', href: 'https://github.com/SwirlCFD/SwirlCFD-Core' },
         { label: 'Model equations app', href: 'https://swirlcfd.github.io/SwirlCFD-equations/' },
